@@ -1,0 +1,55 @@
+name: Task
+description: A bounded piece of planned work for a person or an agent session, such as maintenance, docs, tests or a spike.
+title: "task: "
+labels: [task, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write this so that someone starting from a fresh clone can finish it without asking: the outcome, the scope, what is out of scope, and how "done" will be checked. Never paste secrets or personal data.
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What is true when this is done, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and authority
+      description: The documents and decisions to read first, as repository-relative paths or issue links, and which source wins if they disagree.
+      placeholder: |
+        - docs/…
+        - Depends on: #…
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: In scope
+      description: The files, packages or areas the work may touch.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What must not change, and any decisions that are closed and must not be reopened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: Checks that prove completion. Include the commands to run and the evidence to attach to the pull request.
+      placeholder: |
+        - [ ] tests pass
+        - [ ] pull request opened with the template filled in
+    validations:
+      required: true

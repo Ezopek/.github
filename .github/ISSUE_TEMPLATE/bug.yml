@@ -1,0 +1,83 @@
+name: Bug report
+description: Something does not work as documented, or fails in a way you did not expect.
+title: "bug: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Some ground rules first:
+
+        - **Never paste secrets**: no passwords, tokens, API keys, session files, cookies, or private links.
+        - **Never paste personal data**: real names, e-mail addresses or private content. Replace them with stand-ins such as `<name>` or `a@example.com`.
+        - **Security issues** are not reported in an issue. Use [private vulnerability reporting](https://github.com/Ezopek/.github/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+      placeholder: |
+        I did:
+        I expected:
+        Instead:
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence of steps that triggers the problem, with inputs redacted.
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release, tag or commit, and the output of the project's version or health command if it has one.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Anything else that may matter, such as runtime or tool versions, client, configuration. Redacted.
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Relevant output, redacted.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Before filing
+      options:
+        - label: This issue contains no secrets and no personal data
+          required: true
+        - label: I searched the existing issues and this is not a duplicate
+          required: true
