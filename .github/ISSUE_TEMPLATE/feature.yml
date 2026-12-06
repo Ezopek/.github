@@ -31,7 +31,7 @@ body:
       label: Expected impact on the public interface
       description: Follows semantic versioning.
       options:
-        - None
+        - No impact
         - Patch (fix or documentation only)
         - Minor (additive)
         - Major (breaking)
