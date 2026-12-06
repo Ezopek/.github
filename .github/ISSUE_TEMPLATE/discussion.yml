@@ -1,0 +1,67 @@
+name: Discussion (decision needed)
+description: An open question that needs a decision before work can start. For general questions, use the repository's discussion or support channels if it has them.
+title: "discussion: "
+labels: [discussion, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when the next step is **deciding**, not building. Keep the thread on the question. When it is settled:
+        1. record the decision where it belongs (documentation, design record, or the issue itself);
+        2. post a last comment that states the outcome and links to that record;
+        3. close the issue.
+
+        Work that follows from the decision gets its own issue. Never paste secrets or personal data.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The decision to be made, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this needs deciding now, what depends on it, and the sources to read first.
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: The realistic options, each with its pros and cons. Mark your recommendation if you have one.
+      placeholder: |
+        A. …: + … / − …
+        B. …: + … / − …
+        Recommendation: …
+    validations:
+      required: true
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Decision criteria and constraints
+      description: What makes one option better, and which closed decisions must not be reopened.
+    validations:
+      required: false
+
+  - type: input
+    id: decider
+    attributes:
+      label: Who decides
+      description: Usually the maintainers. Name anyone else whose input is needed.
+      value: Maintainers
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome (fill in when closing)
+      description: Leave this empty when opening. When closing, put the decision and the link to where it is recorded here, or in the last comment.
+    validations:
+      required: false
